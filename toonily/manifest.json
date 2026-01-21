@@ -1,0 +1,17 @@
+{
+    "id": "toonily",
+    "name": "Toonily",
+    "version": "4.0.0",
+    "baseUrl": "https://toonily.me",
+    "icon": {
+        "png": "icon.png"
+    },
+    "language": "en",
+    "nsfw": true,
+    "permissions": {
+        "domains": [
+            "toonily.me",
+            "toonily.com"
+        ]
+    }
+}

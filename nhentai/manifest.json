@@ -1,0 +1,16 @@
+{
+    "id": "nhentai",
+    "name": "NHentai",
+    "version": "2.0.1",
+    "baseUrl": "https://nhentai.net",
+    "icon": {
+        "svg": "icon.svg"
+    },
+    "permissions": {
+        "domains": [
+            "nhentai.net"
+        ]
+    },
+    "language": "en",
+    "nsfw": true
+}

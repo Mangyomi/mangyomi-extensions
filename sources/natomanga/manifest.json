@@ -1,0 +1,8 @@
+{
+  "id": "natomanga",
+  "name": "NatoManga",
+  "lang": "en",
+  "version": 1,
+  "baseUrl": "https://www.natomanga.com",
+  "supportsLatest": true
+}

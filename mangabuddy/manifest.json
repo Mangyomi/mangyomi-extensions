@@ -1,0 +1,20 @@
+{
+    "id": "mangabuddy",
+    "name": "MangaBuddy",
+    "version": "2.1.0",
+    "baseUrl": "https://mangabuddy.com",
+    "icon": {
+        "png": "icon.png"
+    },
+    "permissions": {
+        "domains": [
+            "mangabuddy.com",
+            "res.mbbcdn.com",
+            "res.mgcdn.xyz",
+            "mbcdnsbc.org",
+            "mbcdnsbd.org"
+        ]
+    },
+    "language": "en",
+    "nsfw": false
+}

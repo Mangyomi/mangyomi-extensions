@@ -1,0 +1,14 @@
+{
+    "name": "mangyomi-ext",
+    "version": "1.0.0",
+    "description": "Mangyomi manga source extensions",
+    "private": true,
+    "scripts": {
+        "build": "node build/bundle.js",
+        "build:watch": "node build/bundle.js --watch",
+        "build:source": "node build/bundle.js"
+    },
+    "devDependencies": {
+        "esbuild": "^0.20.0"
+    }
+}

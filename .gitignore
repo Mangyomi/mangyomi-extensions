@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Build output (can be regenerated with npm run build)
+# Uncomment if you want to track dist/ in git
+# dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporary files
+*.tmp
+.cache/

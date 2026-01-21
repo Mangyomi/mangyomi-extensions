@@ -1,0 +1,9 @@
+{
+  "id": "mangabuddy",
+  "name": "MangaBuddy",
+  "lang": "en",
+  "version": 1,
+  "icon": "icon.png",
+  "baseUrl": "https://mangabuddy.com",
+  "supportsLatest": true
+}

@@ -1,0 +1,8 @@
+{
+  "id": "nelomanga",
+  "name": "NeloManga",
+  "lang": "en",
+  "version": 1,
+  "baseUrl": "https://www.nelomanga.net",
+  "supportsLatest": true
+}

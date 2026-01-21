@@ -1,0 +1,10 @@
+{
+  "id": "hentaiforce",
+  "name": "HentaiForce",
+  "lang": "en",
+  "version": 1,
+  "icon": "icon.svg",
+  "baseUrl": "https://hentaiforce.net",
+  "supportsLatest": true,
+  "nsfw": true
+}

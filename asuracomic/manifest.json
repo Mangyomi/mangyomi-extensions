@@ -1,0 +1,17 @@
+{
+    "id": "asuracomic",
+    "name": "Asura Scans",
+    "version": "3.1.0",
+    "baseUrl": "https://asuracomic.net",
+    "icon": {
+        "png": "icon.webp"
+    },
+    "permissions": {
+        "domains": [
+            "asuracomic.net",
+            "gg.asuracomic.net"
+        ]
+    },
+    "language": "en",
+    "nsfw": false
+}

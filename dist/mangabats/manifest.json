@@ -1,0 +1,8 @@
+{
+  "id": "mangabats",
+  "name": "Mangabats",
+  "lang": "en",
+  "version": 1,
+  "baseUrl": "https://www.mangabats.com",
+  "supportsLatest": true
+}

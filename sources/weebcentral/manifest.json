@@ -1,0 +1,9 @@
+{
+  "id": "weebcentral",
+  "name": "WeebCentral",
+  "lang": "en",
+  "version": 1,
+  "icon": "icon.png",
+  "baseUrl": "https://weebcentral.com",
+  "supportsLatest": true
+}

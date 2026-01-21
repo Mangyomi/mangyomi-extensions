@@ -1,0 +1,12 @@
+{
+  "id": "mangakakalot",
+  "name": "Mangakakalot",
+  "description": "Popular manga source with large library",
+  "version": 1,
+  "baseUrl": "https://www.mangakakalot.gg",
+  "lang": "en",
+  "nsfw": false,
+  "icon": "icon.png",
+  "supportsLatest": true,
+  "theme": "MangaBox"
+}

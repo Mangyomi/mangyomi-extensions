@@ -1,0 +1,20 @@
+{
+    "id": "mangakakalot",
+    "name": "Mangakakalot",
+    "version": "4.1.1",
+    "baseUrl": "https://www.mangakakalot.gg",
+    "icon": {
+        "png": "icon.png"
+    },
+    "language": "en",
+    "nsfw": false,
+    "permissions": {
+        "domains": [
+            "chapmanganato.to",
+            "readmanganato.com",
+            "manganato.com",
+            "manganelo.com",
+            "natomanga.com"
+        ]
+    }
+}
