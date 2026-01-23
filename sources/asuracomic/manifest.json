@@ -2,7 +2,7 @@
   "id": "asuracomic",
   "name": "AsuraComic",
   "lang": "en",
-  "version": 1,
+  "version": 2,
   "icon": "icon.webp",
   "baseUrl": "https://asuracomic.net",
   "supportsLatest": true

@@ -347,6 +347,104 @@ function extractPagesViaDom(html) {
     return pages.map(p => p.src);
 }
 
+function extractPagesFromNextJSPayload(html) {
+    // Next.js RSC embeds chapter data in the HTML including a pages array
+    // We'll search for the pages pattern directly in the HTML
+
+    // Strategy 1: Look for "pages" array with order and url fields
+    // Pattern matches: "pages":[{"order":1,"url":"..."},{"order":2,"url":"..."}]
+    // Handles escaped quotes in the JSON
+
+    // First, try to find all URLs that follow the "order":N,"url":"..." pattern
+    const orderUrlPattern = /\\?"order\\?"\s*:\s*(\d+)\s*,\s*\\?"url\\?"\s*:\s*\\?"(https?:[^"]+)\\?"/g;
+    const pagesWithOrder = [];
+    let match;
+
+    while ((match = orderUrlPattern.exec(html)) !== null) {
+        const order = parseInt(match[1], 10);
+        let url = match[2];
+
+        // Unescape the URL
+        url = url
+            .replace(/\\\\/g, '')
+            .replace(/\\u002F/g, '/')
+            .replace(/\\\//g, '/');
+
+        // Only include URLs from asura's CDN
+        if (url.includes('gg.asuracomic.net') && url.includes('/storage/media/')) {
+            // Strip trailing backslash if present
+            url = url.replace(/\\+$/, '');
+            pagesWithOrder.push({ order, url });
+        }
+    }
+
+    if (pagesWithOrder.length > 0) {
+        // Sort by order and return URLs
+        pagesWithOrder.sort((a, b) => a.order - b.order);
+        return pagesWithOrder.map(p => p.url);
+    }
+
+    // Strategy 2: Look for URL pattern directly after "pages":[ 
+    // Find the pages array section
+    const pagesArrayMatch = html.match(/\\?"pages\\?"\s*:\s*\[([\s\S]*?)\](?=\s*[,}\]])/);
+    if (pagesArrayMatch) {
+        const pagesContent = pagesArrayMatch[1];
+
+        // Extract all URLs from this section
+        const urlPattern = /\\?"url\\?"\s*:\s*\\?"(https?:\/\/gg\.asuracomic\.net[^"]+)\\?"/g;
+        const urls = [];
+
+        while ((match = urlPattern.exec(pagesContent)) !== null) {
+            let url = match[1];
+            url = url.replace(/\\/ / g, '/').replace(/\\u002F/g, '/');
+
+            if (url.includes('gg.asuracomic.net')) {
+                // Strip trailing backslash if present
+                url = url.replace(/\\+$/, '');
+                urls.push(url);
+            }
+        }
+
+        if (urls.length > 0) {
+            return urls;
+        }
+    }
+
+    // Strategy 3: Look for optimized.webp URLs in a pages context
+    // Find URLs that look like chapter pages based on their structure
+    const cdnPattern = /https?:\\?\/\\?\/gg\.asuracomic\.net\\?\/storage\\?\/media\\?\/\d+\\?\/conversions\\?\/[^"'\s\\]+optimized\.webp/g;
+    const cdnUrls = [];
+
+    while ((match = cdnPattern.exec(html)) !== null) {
+        let url = match[0]
+            .replace(/\\\\/g, '')
+            .replace(/\\u002F/g, '/')
+            .replace(/\\\//g, '/');
+
+        // Avoid duplicates
+        if (!cdnUrls.includes(url)) {
+            cdnUrls.push(url);
+        }
+    }
+
+    // Filter to only include URLs that appear near "order" fields (likely chapter pages)
+    // Check if these URLs appear in a pages context
+    if (cdnUrls.length > 0) {
+        // Check if any of these URLs appear near an "order" field
+        const pageUrls = cdnUrls.filter(url => {
+            const escapedUrl = url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const contextPattern = new RegExp(`"order"\\s*:\\s*\\d+[^}]*${escapedUrl.substring(0, 50)}`);
+            return contextPattern.test(html);
+        });
+
+        if (pageUrls.length > 0) {
+            return pageUrls;
+        }
+    }
+
+    return [];
+}
+
 module.exports = {
     async normalizeTachiURL(rawId, title) {
         if (!title) return rawId;
@@ -590,20 +688,37 @@ module.exports = {
 
     async getChapterPages(chapterId) {
         const url = `${BASE_URL}/series/${chapterId}`;
-        const html = await fetchPage(url);
 
-        const regexResult = extractPagesViaRegexClustering(html);
-
-        if (regexResult.length > 3) {
-            return regexResult;
+        // Use browserFetch to get JavaScript-rendered HTML (Next.js renders images via JS)
+        let html;
+        try {
+            if (typeof browserFetch === 'function') {
+                const response = await browserFetch(url);
+                html = await response.text();
+            } else {
+                // Fallback to regular fetch if browserFetch not available
+                html = await fetchPage(url);
+            }
+        } catch (e) {
+            // Fallback to regular fetch on error
+            html = await fetchPage(url);
         }
 
+        // Try DOM extraction first (for chapters with rendered images and alt text)
+        // This is most reliable when browser renders the page
         const domResult = extractPagesViaDom(html);
-
-        if (domResult.length > regexResult.length) {
+        if (domResult.length > 0) {
             return domResult;
         }
 
+        // Try Next.js RSC payload extraction (for embedded JSON data)
+        const nextJSResult = extractPagesFromNextJSPayload(html);
+        if (nextJSResult.length > 0) {
+            return nextJSResult;
+        }
+
+        // Fall back to regex clustering as last resort
+        const regexResult = extractPagesViaRegexClustering(html);
         return regexResult;
     },
 
