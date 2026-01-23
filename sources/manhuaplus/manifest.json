@@ -1,0 +1,9 @@
+{
+    "id": "manhuaplus",
+    "name": "Manhua Plus",
+    "version": "1.0.0",
+    "baseUrl": "https://manhuaplus.com",
+    "lang": "en",
+    "nsfw": false,
+    "icon": "icon.png"
+}

@@ -2,7 +2,7 @@
   "id": "hentaiforce",
   "name": "HentaiForce",
   "lang": "en",
-  "version": 1,
+  "version": "1.0.0",
   "icon": "icon.svg",
   "baseUrl": "https://hentaiforce.net",
   "supportsLatest": true,

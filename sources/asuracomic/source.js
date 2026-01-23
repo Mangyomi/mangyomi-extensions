@@ -472,12 +472,6 @@ module.exports = {
         ];
     },
 
-    getImageHeaders() {
-        return {
-            'Referer': BASE_URL + '/',
-        };
-    },
-
     async getPopularManga(page) {
         const url = `${BASE_URL}/series?page=${page}&order=popular`;
         const html = await fetchPage(url);

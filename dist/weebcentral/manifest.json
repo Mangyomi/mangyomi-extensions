@@ -2,7 +2,7 @@
   "id": "weebcentral",
   "name": "WeebCentral",
   "lang": "en",
-  "version": 1,
+  "version": "1.0.0",
   "icon": "icon.png",
   "baseUrl": "https://weebcentral.com",
   "supportsLatest": true

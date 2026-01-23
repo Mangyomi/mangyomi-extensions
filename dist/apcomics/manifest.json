@@ -1,0 +1,9 @@
+{
+    "id": "apcomics",
+    "name": "AP Comics",
+    "version": "1.0.0",
+    "baseUrl": "https://apcomics.org",
+    "lang": "en",
+    "nsfw": true,
+    "icon": "icon.png"
+}

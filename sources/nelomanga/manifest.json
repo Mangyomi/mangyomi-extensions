@@ -2,7 +2,8 @@
   "id": "nelomanga",
   "name": "NeloManga",
   "lang": "en",
-  "version": 1,
+  "icon": "icon.png",
+  "version": "1.0.0",
   "baseUrl": "https://www.nelomanga.net",
   "supportsLatest": true
 }

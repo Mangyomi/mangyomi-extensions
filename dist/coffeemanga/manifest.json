@@ -1,0 +1,9 @@
+{
+    "id": "coffeemanga",
+    "name": "Coffee Manga",
+    "version": "1.0.0",
+    "baseUrl": "https://coffeemanga.io",
+    "lang": "en",
+    "nsfw": true,
+    "icon": "icon.png"
+}

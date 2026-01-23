@@ -2,9 +2,9 @@
   "id": "toonily",
   "name": "Toonily",
   "lang": "en",
-  "version": 1,
+  "version": "1.0.0",
   "icon": "icon.png",
   "baseUrl": "https://toonily.me",
   "supportsLatest": true,
-  "isNsfw": true
+  "nsfw": true
 }

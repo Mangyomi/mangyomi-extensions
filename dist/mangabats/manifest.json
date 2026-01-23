@@ -2,7 +2,8 @@
   "id": "mangabats",
   "name": "Mangabats",
   "lang": "en",
-  "version": 1,
+  "version": "1.0.0",
+  "icon": "icon.png",
   "baseUrl": "https://www.mangabats.com",
   "supportsLatest": true
 }

@@ -2,7 +2,7 @@
   "id": "nhentai",
   "name": "NHentai",
   "lang": "en",
-  "version": 1,
+  "version": "1.0.0",
   "icon": "icon.svg",
   "baseUrl": "https://nhentai.net",
   "supportsLatest": true,

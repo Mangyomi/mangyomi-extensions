@@ -1,0 +1,9 @@
+{
+    "id": "manhuaus",
+    "name": "ManhuaUS",
+    "lang": "en",
+    "version": "1.0.0",
+    "icon": "icon.png",
+    "baseUrl": "https://manhuaus.org",
+    "supportsLatest": true
+}

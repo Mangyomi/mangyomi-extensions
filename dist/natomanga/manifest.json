@@ -2,7 +2,8 @@
   "id": "natomanga",
   "name": "NatoManga",
   "lang": "en",
-  "version": 1,
+  "icon": "icon.webp",
+  "version": "1.0.0",
   "baseUrl": "https://www.natomanga.com",
   "supportsLatest": true
 }

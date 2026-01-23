@@ -1,0 +1,9 @@
+{
+    "id": "anisascans",
+    "name": "Anisa Scans",
+    "version": "1.0.0",
+    "baseUrl": "https://anisascans.in",
+    "lang": "en",
+    "nsfw": true,
+    "icon": "icon.png"
+}
